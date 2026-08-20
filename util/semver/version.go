@@ -193,7 +193,7 @@ const (
 // AND operator in its constraint grammar.
 func (sys System) supportsAnd() bool {
 	switch sys {
-	case DefaultSystem, NPM, PyPI, RubyGems:
+	case DefaultSystem, NPM, PyPI, RubyGems, Composer:
 		return true
 	default:
 		return false

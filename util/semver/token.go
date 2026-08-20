@@ -155,6 +155,21 @@ var operators = []map[string]tokType{
 		"~>": tokBacon,
 		",":  tokComma,
 	},
+
+	Composer: {
+		"=":  tokEqual,
+		"==": tokEqual,
+		"!=": tokNotEqual,
+		">":  tokGreater,
+		">=": tokGreaterEqual,
+		"<":  tokLess,
+		"<=": tokLessEqual,
+		"^":  tokCaret,
+		"~":  tokBacon,
+		"||": tokOr,
+		"-":  tokHyphen,
+		",":  tokComma,
+	},
 }
 
 func (sys System) typeOf(r rune) uint8 {
@@ -271,7 +286,7 @@ func (sys System) validWildcard(r rune) bool {
 	switch sys {
 	case DefaultSystem, Cargo, NPM:
 		return r == 'x' || r == 'X' || r == '*'
-	case NuGet, PyPI:
+	case NuGet, PyPI, Composer:
 		return r == '*'
 	}
 	return false
